@@ -1,0 +1,71 @@
+@startuml
+' Abstract classes
+abstract class DocumentElements {
+    +rendor(): String
+}
+
+abstract class Persistence {
+    +save()
+}
+
+' Concrete classes
+class TextElement {
+    -text: String
+    +TextElement(text: String)
+    +rendor(): String
+}
+
+class ImageElement {
+    -imagePath: String
+    +ImageElement(imagePath: String)
+    +rendor(): String
+}
+
+class NewElement {
+    +rendor(): String
+}
+
+class Document {
+    -Elements: List<DocumentElements>
+    -result: String
+    +rendor(): String
+    +addElement(e: DocumentElements)
+}
+
+class DocumentEditor {
+    -doc: Document
+    -DB: Persistence
+    -File: Persistence
+    +addText(element: String)
+    +addImage(element: String)
+    +rendor()
+    +saveToDB()
+    +saveToFile()
+}
+
+class saveToDB {
+    +save()
+}
+
+class saveToFile {
+    +save()
+}
+
+class Client {
+    +main(args: String[])
+}
+
+' Inheritance
+DocumentElements <|-- TextElement
+DocumentElements <|-- ImageElement
+DocumentElements <|-- NewElement
+
+Persistence <|-- saveToDB
+Persistence <|-- saveToFile
+
+' Composition / Aggregation
+DocumentEditor *-- Document
+DocumentEditor *-- Persistence
+Document *-- DocumentElements
+
+@enduml
